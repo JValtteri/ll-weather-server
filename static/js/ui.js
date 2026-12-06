@@ -113,16 +113,34 @@ export function selectColumn(event) {
 
 export function loadPrefrences() {
     cookieConsent.checked = true;
-    modelInput.value = util.decode64(cookie.getCookie("model"));
+    const model = cookie.getCookie("model");
+    if (model) {
+        modelInput.value = util.decode64(model);
+    }
+    const city = cookie.getCookie("city");
+    if (city) {
+        cityInput.value = util.decode64(city);
+    }
+}
+
+export function getSavedCity() {
+    return cookie.getCookie("city");
 }
 
 export function rememberMe() {
     if (cookieConsent.checked) {
-        cookie.setCookie("city", util.base64(cityInput.value), cookie.ttl*util.DAY);
+        const city = cityInput.value ? util.base64(cityInput.value) : cookie.getCookie("city");
+        const model = util.base64(modelInput.value);
+        cookie.prepCookies(true, city, model, cookie.ttl*util.DAY);
         localStorage.setItem("consent", "true");
     } else {
-        cookie.setCookie("city", "");       // Cookie is set as session cookie, so the browser should remove it after the session
-        localStorage.clear();
+        // Stop remembering across sessions, but keep session cookies so the
+        // current visit can still use the service.
+        const city = cookie.getCookie("city") || util.base64(cityInput.value);
+        const model = cookie.getCookie("model") || util.base64(modelInput.value);
+        cookie.prepCookies(false, city, model);
+        localStorage.removeItem("consent");
+        localStorage.removeItem("fullscreen");
     }
 }
 

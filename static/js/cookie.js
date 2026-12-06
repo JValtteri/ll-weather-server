@@ -7,13 +7,16 @@ export const ttl = 30;     // cookie max life
 /* Creates a new cookie
  * name: str: cookie name
  * value: str: cookie value
- * ttl: int: cookies time-to-live in days. leave empty for session only
+ * ttl: int: cookie time-to-live in milliseconds. leave empty for session only
  */
 export function setCookie(name, value, ttl) {
-    const d = new Date();
-    d.setTime(d.getTime() + (ttl));
-    let expires = "expires="+ d.toUTCString();
-    document.cookie = name + "=" + value + ";" + expires + ";SameSite=Lax" + ";path=/";
+    let expires = "";
+    if (ttl !== undefined && ttl !== null) {
+        const d = new Date();
+        d.setTime(d.getTime() + ttl);
+        expires = "expires=" + d.toUTCString() + ";";
+    }
+    document.cookie = name + "=" + value + ";" + expires + "SameSite=Lax;path=/";
 }
 
 /* Returns the value of a named cookie
@@ -56,7 +59,9 @@ export function prepCookies(concent, city, model, ttl) {
         setCookie("city", city, ttl);
         setCookie("model", model, ttl);
     } else {
-        setCookie("city", city);   // Cookie expires in one second
+        // Session cookies: needed for the server to serve the request, but they
+        // expire when the browser session ends (no persistent TTL).
+        setCookie("city", city);
         setCookie("model", model);
     }
 }

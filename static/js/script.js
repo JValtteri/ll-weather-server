@@ -90,7 +90,8 @@ if (ui.cookieConsent.checked) {
     if (localStorage.getItem("fullscreen") === "true" ) {
         ui.makeFullscreen();
     }
-    ui.cookieConsent.checked = true;
-    ui.loadWeek();
-    ui.updateSuggestions();
+    if (ui.getSavedCity()) {
+        ui.loadWeek();
+        ui.updateSuggestions();
+    }
 }
