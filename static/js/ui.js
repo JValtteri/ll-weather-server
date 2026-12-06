@@ -41,7 +41,7 @@ export async function submitCity() {
         let model = util.base64(modelInput.value);
         cookie.prepCookies(cookieConsent.checked, city, model, cookie.ttl*util.DAY);
         const ok = await loadWeek();
-        if ( ok ) {
+        if (ok && cookieConsent.checked) {
             util.saveSearchEntry(city);
         }
     }
@@ -141,6 +141,9 @@ export function rememberMe() {
         cookie.prepCookies(false, city, model);
         localStorage.removeItem("consent");
         localStorage.removeItem("fullscreen");
+        localStorage.removeItem("cities");
+        cities = [];
+        citiesLst.innerHTML = '';
     }
 }
 

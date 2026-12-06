@@ -69,7 +69,7 @@ function loadHistory() {
     return json;
 }
 
-/* Saves a boat to local JSON
+/* Saves a city to local JSON
  */
 function saveHistory(json) {
     localStorage.setItem("cities", JSON.stringify(json));
