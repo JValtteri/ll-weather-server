@@ -65,3 +65,21 @@ export function prepCookies(concent, city, model, ttl) {
         setCookie("model", model);
     }
 }
+
+/* Renews the TTL of existing cookies without creating new ones
+ * consent: bool: only renew when the visitor has consented
+ * ttl: int: new time-to-live in milliseconds
+ */
+export function renewCookies(consent, ttl) {
+    if (!consent) {
+        return;
+    }
+    const city = getCookie("city");
+    if (city) {
+        setCookie("city", city, ttl);
+    }
+    const model = getCookie("model");
+    if (model) {
+        setCookie("model", model, ttl);
+    }
+}

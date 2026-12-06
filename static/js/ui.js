@@ -1,4 +1,4 @@
-import * as cookie from "./cookie.js?id=MTc1NDk1NDIwMA"
+import * as cookie from "./cookie.js?id=MTc5NjU4OTI4Mg"
 import * as api from "./api.js?id=MTc1ODMxODUzNA"
 import * as util from "./utils.js?id=MTc1ODMxODUzNA"
 import * as table from "./table.js?id=MTc3fTc1Nzgxm"
@@ -121,6 +121,7 @@ export function loadPrefrences() {
     if (city) {
         cityInput.value = util.decode64(city);
     }
+    cookie.renewCookies(cookieConsent.checked, cookie.ttl*util.DAY);
 }
 
 export function getSavedCity() {
