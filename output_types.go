@@ -517,7 +517,10 @@ func collectOverview(r_objs []om.WeatherRange, index int) Overview {
         addVal(&ov.CloudsHigh, float32(h.Cloud_cover_high[index]))
         addVal(&ov.Pressure, h.Pressure_msl[index])
         addVal(&ov.Humidity, float32(h.Relative_humidity_2m[index]))
-        addVal(&ov.Visibility, h.Visibility[index])
+        if h.Visibility[index] > 0 {
+            // Zero means the model has no visibility data for this hour.
+            addVal(&ov.Visibility, h.Visibility[index])
+        }
         addVal(&ov.RainChance, float32(h.Precipitation_probability[index]))
         addVal(&ov.RainAmount, h.Precipitation[index])
         addVal(&ov.WindSpeed, h.Wind_speed_10m[index])
@@ -765,6 +768,10 @@ func median(values []float32) float32 {
 func finalizeOverviewVals(o *OverviewVals) {
     if o.Count > 0 {
         o.Median = median(o.values)
+    } else {
+        // No valid values, so clear the min/max sentinels used while collecting.
+        o.Min = 0
+        o.Max = 0
     }
 }
 

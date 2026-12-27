@@ -212,3 +212,49 @@ func TestAggregateIgnoresInsufficientModels(t *testing.T) {
         t.Errorf("Expected temp 10, got %v", wd.Temp.Temp)
     }
 }
+
+func TestOverviewIgnoresMissingVisibility(t *testing.T) {
+    makeRange := func(visibility float32) om.WeatherRange {
+        r := testFullRange(72, 72, 10)
+        for i := range r.Hourly.Visibility {
+            r.Hourly.Visibility[i] = visibility
+        }
+        return r
+    }
+
+    tests := []struct {
+        name         string
+        visibilities []float32
+        wantCount    int
+        wantMin      float32
+        wantMax      float32
+        wantMedian   float32
+    }{
+        {"zero means missing data", []float32{0, 2000, 4000}, 2, 2000, 4000, 3000},
+        {"all models missing visibility", []float32{0, 0, 0}, 0, 0, 0, 0},
+        {"valid visibility is kept", []float32{400, 500, 10000}, 3, 400, 10000, 500},
+    }
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            ranges := make([]om.WeatherRange, len(tt.visibilities))
+            for i, visibility := range tt.visibilities {
+                ranges[i] = makeRange(visibility)
+            }
+            wd := aggregateOmAtIndex(ranges, 0, "00:00")
+            if wd.Overview == nil {
+                t.Fatal("Expected overview values")
+            }
+            got := wd.Overview.Visibility
+            if got.Count != tt.wantCount {
+                t.Errorf("Expected count %d, got %d", tt.wantCount, got.Count)
+            }
+            if got.Min != tt.wantMin || got.Max != tt.wantMax || got.Median != tt.wantMedian {
+                t.Errorf("Expected visibility %v..%v (median %v), got %v..%v (median %v)",
+                    tt.wantMin, tt.wantMax, tt.wantMedian, got.Min, got.Max, got.Median)
+            }
+            if wantDisplay := uint(toInt(tt.wantMedian)); wd.Visibility != wantDisplay {
+                t.Errorf("Expected display visibility %d, got %d", wantDisplay, wd.Visibility)
+            }
+        })
+    }
+}

@@ -1,4 +1,4 @@
-import * as ui from "./ui.js?id=MTc5NjU4OTI4Mg"
+import * as ui from "./ui.js?id=MTc5NjU4OTI4Mgn"
 
 const body          = document.getElementById('body');
 

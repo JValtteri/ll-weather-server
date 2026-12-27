@@ -68,9 +68,8 @@ function getColorClassForValue(value, path) {
     }
     if (path && path[0] === 'Visibility') {
         if (value === 0) return null;
-        if (value < 1) return 'warn';
-        if (value < 10) return 'mild';
-        if (value < 30) return 'clear-sky';
+        if (value < 0.5) return 'warn';
+        if (value <= 10) return 'mild';
         return null;
     }
     if (path && path[0] === 'Rain' && path[1] === 'Chance') {

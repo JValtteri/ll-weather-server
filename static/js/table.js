@@ -1,4 +1,4 @@
-import * as color from "./color.js?id=MTc3MDUxfTU4Nwm";
+import * as color from "./color.js?id=MTc3MDUxfTU4Nwmn";
 
 
 /* Function to construct a path to a specific element in JSON
@@ -179,7 +179,7 @@ function addNumPerK(element, day, path, unit='') {
             const minv = ov.Min/1000, maxv = ov.Max/1000, median = ov.Median/1000;
             element.textContent = formatOverviewRange(minv.toFixed(1), maxv.toFixed(1), unit);
             setTooltip(element, `Median: ${median.toFixed(1)}${unit ? unit.trim() : ''}`);
-            color.applyOverviewGradient(element, {min: ov.Min, max: ov.Max, median: ov.Median}, getOverviewPath(day, path), unit);
+            color.applyOverviewGradient(element, {min: minv, max: maxv, median: median}, getOverviewPath(day, path), unit);
             return element;
         }
     }
