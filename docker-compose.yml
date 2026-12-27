@@ -1,0 +1,21 @@
+services:
+  ll-weather-server:
+    image: ghcr.io/jvaltteri/ll-weather-server:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ll-weather-server
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./api_keys.json:/app/api_keys.json:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # No Linux capabilities are required by this service.
+    tmpfs:
+      - /tmp:size=16m,mode=1777
