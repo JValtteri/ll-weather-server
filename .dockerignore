@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+screenshots
+*.md
+LICENSE
+Dockerfile
+docker-compose.yml
+ll-weather-server
+api_keys.json
+config.json
